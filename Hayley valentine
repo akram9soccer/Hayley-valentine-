@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Hayley 💌</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #5a1a2c;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    button {
+      background: #ff6f91;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #ff4f7b;
+    }
+
+    .envelope {
+      font-size: 60px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="step1">
+      <h2>Hey Hayley 💕</h2>
+      <p>You've received some very important mail…</p>
+      <div class="envelope" onclick="nextStep(2)">💌</div>
+      <p>(Click the envelope)</p>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h2>Envelope #1</h2>
+      <p>
+        I tried to write something cool…<br>
+        but then I remembered I’m way cooler *with you* 😌
+      </p>
+      <button onclick="nextStep(3)">Open next envelope 💌</button>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h2>Envelope #2</h2>
+      <p>
+        Warning ⚠️<br>
+        This message contains:<br>
+        Love, admiration, and unhealthy levels of affection.
+      </p>
+      <button onclick="nextStep(4)">One more 💌</button>
+    </div>
+
+    <div id="step4" class="hidden">
+      <h2>My Valentine Letter 💖</h2>
+      <p>
+        Hayley,<br><br>
+        From the way you smile to the way you make everything better just by being you,
+        you mean more to me than words can explain.<br><br>
+        So I have one very important question…
+      </p>
+      <h3>Will you be my Valentine? 💘</h3>
+
+      <div class="signature">
+        Love always,<br>
+        Akram
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function nextStep(step) {
+      document.querySelectorAll('.container > div').forEach(div => {
+        div.classList.add('hidden');
+      });
+      document.getElementById('step' + step).classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
